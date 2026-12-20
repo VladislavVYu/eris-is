@@ -1,1 +1,87 @@
-// Логическая ER-модель ИС «Эрис» (заготовка)
+// Логическая ER-модель ИС «Эрис»
+Table departments {
+  id int [pk, increment]
+  name varchar(200) [not null, unique]
+  description text
+}
+
+Table employees {
+  id int [pk, increment]
+  department_id int [ref: > departments.id]
+  full_name varchar(200) [not null]
+  position varchar(150)
+  grade varchar(20)
+  hire_date date
+  is_active boolean [default: true]
+}
+
+Table decision_types {
+  id int [pk, increment]
+  name varchar(150) [not null, unique]
+  description text
+}
+
+Table decisions {
+  id int [pk, increment]
+  decision_type_id int [ref: > decision_types.id]
+  department_id int [ref: > departments.id]
+  title varchar(300) [not null]
+  description text
+  decision_date date [not null]
+  planned_effect text
+  status varchar(30) [default: 'draft']
+}
+
+Table risk_types {
+  id int [pk, increment]
+  code varchar(50) [not null, unique]
+  name varchar(200) [not null]
+  description text
+}
+
+Table risk_factors {
+  id int [pk, increment]
+  risk_type_id int [ref: > risk_types.id]
+  code varchar(50) [not null, unique]
+  name varchar(200) [not null]
+  description text
+  weight numeric(5,3) [not null]
+  scale_min numeric(5,2) [default: 0]
+  scale_max numeric(5,2) [default: 10]
+}
+
+Table metric_values {
+  id int [pk, increment]
+  employee_id int [ref: > employees.id]
+  department_id int [ref: > departments.id]
+  metric_code varchar(100) [not null]
+  metric_date date [not null]
+  value numeric(12,3) [not null]
+  unit varchar(30)
+  source_type varchar(50)
+}
+
+Table mentions {
+  id int [pk, increment]
+  source_type varchar(50) [not null]
+  source_name varchar(200)
+  url text
+  published_at timestamptz
+  text_content jsonb [not null]
+  sentiment_score numeric(5,3)
+  risk_type_id int [ref: > risk_types.id]
+}
+
+Table risk_assessments {
+  id int [pk, increment]
+  decision_id int [ref: > decisions.id]
+  risk_type_id int [ref: > risk_types.id]
+  scenario_params jsonb [not null, default: '{}']
+  factor_scores jsonb [not null, default: '{}']
+  synergy_coeff numeric(6,3) [default: 1.0]
+  risk_score numeric(6,3) [not null]
+  risk_level varchar(20) [not null]
+  recommendation text
+  assessed_at timestamptz [default: `now()`]
+  assessor_id int [ref: > employees.id]
+}
