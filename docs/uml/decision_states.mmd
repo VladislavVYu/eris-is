@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> draft
+    draft --> assessed: сценарный расчет Ф5
+    assessed --> approved: green / yellow с мерами
+    assessed --> rejected: red
+    approved --> implemented: реализация
+    rejected --> draft: пересмотр параметров
+    implemented --> [*]
