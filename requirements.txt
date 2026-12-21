@@ -1,9 +1,8 @@
-fastapi
-uvicorn
-streamlit
-pandas
-sqlalchemy
-psycopg2-binary
-python-dotenv
-plotly
-openpyxl
+sqlalchemy>=2.0
+streamlit>=1.30
+pandas>=2.0
+plotly>=5.20
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+openpyxl>=3.1
