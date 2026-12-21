@@ -133,3 +133,14 @@ class RiskAssessment(Base):
         Index("idx_risk_assessments_decision", "decision_id"),
         Index("idx_risk_assessments_level", "risk_level"),
     )
+
+
+class AuditLog(Base):
+    __tablename__ = "audit_log"
+    id = Column(Integer, primary_key=True)
+    action_time = Column(DateTime, default=func.now())
+    user_role = Column(String(50))
+    action_type = Column(String(100))
+    object_type = Column(String(100))
+    object_id = Column(Integer)
+    details = Column(Text)
